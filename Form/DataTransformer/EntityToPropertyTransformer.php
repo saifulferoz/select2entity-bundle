@@ -41,11 +41,11 @@ class EntityToPropertyTransformer implements DataTransformerInterface
      */
     public function __construct(
         ObjectManager $em,
-        $class,
-        $textProperty = null,
-        $primaryKey = 'id',
-        $newTagPrefix = '__',
-        $newTagText = ' (NEW)'
+        string $class,
+        ?string $textProperty = null,
+        string $primaryKey = 'id',
+        string $newTagPrefix = '__',
+        string $newTagText = ' (NEW)'
     ) {
         $this->em = $em;
         $this->className = $class;

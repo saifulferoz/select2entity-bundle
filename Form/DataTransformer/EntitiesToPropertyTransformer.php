@@ -40,11 +40,11 @@ class EntitiesToPropertyTransformer implements DataTransformerInterface
      */
     public function __construct(
         ObjectManager $em,
-        $class,
-        $textProperty = null,
-        $primaryKey = 'id',
-        $newTagPrefix = '__',
-        $newTagText = ' (NEW)'
+        string $class,
+        ?string $textProperty = null,
+        string $primaryKey = 'id',
+        string $newTagPrefix = '__',
+        string $newTagText = ' (NEW)'
     ) {
         $this->em = $em;
         $this->className = $class;
@@ -61,7 +61,7 @@ class EntitiesToPropertyTransformer implements DataTransformerInterface
      * @param  mixed  $entities
      * @return array
      */
-    public function transform($entities)
+    public function transform($entities): mixed
     {
         if (empty($entities)) {
             return array();
